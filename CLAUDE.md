@@ -68,3 +68,7 @@ A thin Quartz-aware integration layer that depends on `ph-mini-quartz`, `ph-coll
 
 - Snapshots auto-deploy on every push to the `central-portal-snapshots` Sonatype repo via `.github/workflows/maven.yml` (Java 17 job, `-P release-snapshot deploy`).
 - OSGi bundling was removed in 6.1.1; do not re-add `bundle` packaging or `maven-bundle-plugin` configuration.
+
+## Runtime Version
+
+The library version is available at runtime via `com.helger.schedule.CScheduleVersion.BUILD_VERSION` (and `BUILD_TIMESTAMP`) in the `ph-schedule` module, read via ph-commons `BuildVersionInfo.readFromClassPath` from `ph-schedule/src/main/resources/ph-schedule-version.properties`. That file is filtered by Maven (`${project.version}`, `${maven.build.timestamp}`); `ph-schedule/pom.xml` filters all `*.properties` resources (including `quartz.properties`), so do not add `.properties` files there containing `${...}` that must stay literal.

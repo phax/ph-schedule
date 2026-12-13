@@ -47,6 +47,10 @@ This library is an in-process scheduler. Three points are worth knowing when int
 
 # News and noteworthy
 
+v6.2.3 - work in progress
+* Requires at least ph-commons 12.9.2
+* Added the new class `CScheduleVersion` in `ph-schedule` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `ph-schedule-version.properties`
+
 v6.2.2 - 2026-11-14
 * Requires at least ph-commons 12.7.1
 * New module `ph-schedule-bom` - a dedicated Bill of Materials with the managed versions of `ph-mini-quartz` and `ph-schedule`.
